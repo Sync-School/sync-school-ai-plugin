@@ -1,0 +1,17 @@
+{
+  "name": "sync-school",
+  "owner": {
+    "name": "Sync School",
+    "url": "https://syncschool.jp"
+  },
+  "metadata": {
+    "description": "Sync School（学校祭の運営アプリ）の公式プラグイン"
+  },
+  "plugins": [
+    {
+      "name": "sync-school",
+      "source": "./",
+      "description": "学校祭の運営アプリ Sync School の企画、タイムテーブル、マップ、お知らせ、役職を、AI と一緒に作る"
+    }
+  ]
+}

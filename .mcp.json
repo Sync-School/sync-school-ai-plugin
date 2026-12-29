@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sync-school": {
+      "type": "http",
+      "url": "https://mcp.syncschool.jp/mcp"
+    }
+  }
+}

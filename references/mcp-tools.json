@@ -1,0 +1,360 @@
+{
+  "mcpRepository": "Sync-School/sync-school-mcp",
+  "mcpCommit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+  "tools": [
+    {
+      "name": "search_tenants",
+      "title": "学校祭を探す",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_my_roles",
+      "title": "学校祭を選んで役職を確かめる",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_role_permissions",
+      "title": "役職でできることを確かめる",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_festival_info",
+      "title": "学校祭の基本情報を見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_categories",
+      "title": "カテゴリの一覧を見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_events",
+      "title": "企画の一覧を見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_event",
+      "title": "企画の詳細を見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_event_status",
+      "title": "企画のリアルタイム情報を見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "check_submission_status",
+      "title": "企画の入稿状況を確かめる",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_timetable",
+      "title": "タイムテーブルを見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_programs",
+      "title": "プログラムの一覧を見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_notifications",
+      "title": "お知らせを見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_notification_drafts",
+      "title": "お知らせの下書きを見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_map",
+      "title": "マップの構成を見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_empty_blocks",
+      "title": "空きブロックを見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "get_role_assignments",
+      "title": "役職の割り当て状況を見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "update_event",
+      "title": "企画の情報を書き換える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "add_images",
+      "title": "企画やプログラムに画像を足す、並べ替える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "create_image_upload_link",
+      "title": "写真をアップロードするページの URL を作る",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_uploaded_images",
+      "title": "アップロードされた写真を確かめる",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "update_event_status",
+      "title": "企画のリアルタイム情報を書き換える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "create_timetable_column",
+      "title": "タイムテーブルの列を作る",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "update_timetable_column",
+      "title": "タイムテーブルの列を書き換える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "create_program",
+      "title": "タイムテーブルのプログラムを作る",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "update_program",
+      "title": "タイムテーブルのプログラムを書き換える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "create_notification_draft",
+      "title": "お知らせの下書きを作る",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "update_notification_draft",
+      "title": "お知らせの下書きを書き換える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "create_event",
+      "title": "企画を作る",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "bulk_create_events",
+      "title": "企画をまとめて作る",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "delete_event",
+      "title": "企画を消す",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "delete_timetable_column",
+      "title": "タイムテーブルの列を消す",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "reorder_timetable_columns",
+      "title": "タイムテーブルの列を並べ替える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "delete_program",
+      "title": "プログラムを消す",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "update_festival_info",
+      "title": "学校祭の基本情報を書き換える",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "create_category",
+      "title": "カテゴリを作る",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "update_category",
+      "title": "カテゴリの名前を書き換える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "reorder_categories",
+      "title": "カテゴリを並べ替える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "delete_category",
+      "title": "カテゴリを消す",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "get_map_features",
+      "title": "マップの書き込み用の内容を読む",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "create_map_area",
+      "title": "マップのエリアを作る",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "update_map_area",
+      "title": "マップのエリアを書き換える",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "reorder_map_areas",
+      "title": "マップのエリアを並べ替える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "delete_map_area",
+      "title": "マップのエリアを消す",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "replace_map_features",
+      "title": "マップのブロック、設備、壁を置き換える",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "place_event_pin",
+      "title": "企画のピンをマップに置く",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "delete_event_pin",
+      "title": "企画のピンをマップから外す",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "list_roles",
+      "title": "役職の一覧と権限を見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "create_role",
+      "title": "役職を作る",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "update_role",
+      "title": "役職を書き換える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "delete_role",
+      "title": "役職を消す",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "grant_role_permission",
+      "title": "役職に権限を足す",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "revoke_role_permission",
+      "title": "役職から権限を外す",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "set_field_policies",
+      "title": "役職の編集できる項目を設定する",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "list_members",
+      "title": "メンバーと招待の一覧を見る",
+      "readOnlyHint": true,
+      "destructiveHint": false
+    },
+    {
+      "name": "invite_member",
+      "title": "メンバーを招待する",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "resend_invitation",
+      "title": "招待を送り直す",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "revoke_invitation",
+      "title": "招待を取り消す",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    },
+    {
+      "name": "update_member_memo",
+      "title": "メンバーのメモを書き換える",
+      "readOnlyHint": false,
+      "destructiveHint": false
+    },
+    {
+      "name": "remove_member_role",
+      "title": "メンバーから役職を外す",
+      "readOnlyHint": false,
+      "destructiveHint": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sync-school",
+  "version": "0.1.0",
+  "description": "学校祭の運営アプリ Sync School の企画、タイムテーブル、マップ、お知らせ、役職を、AI と一緒に作る",
+  "author": {
+    "name": "Sync School",
+    "url": "https://syncschool.jp"
+  },
+  "homepage": "https://syncschool.jp",
+  "repository": "https://github.com/Sync-School/sync-school-ai-plugin",
+  "license": "MIT",
+  "keywords": [
+    "school-festival",
+    "sync-school",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Sync School",
+        "shortDescription": "学校祭の企画、タイムテーブル、マップ、お知らせを AI と作る",
+        "longDescription": "Sync School は学校祭（文化祭、学園祭）の運営アプリです。このプラグインを入れると、利用者本人の Sync School のアカウントと役職の範囲で、企画の紹介文の見直し、企画の一括登録、タイムテーブルやマップの作成、お知らせの下書きを AI に頼めます。",
+        "developerName": "Sync School",
+        "category": "Productivity",
+        "websiteURL": "https://syncschool.jp",
+        "supportURL": "https://github.com/Sync-School/sync-school-ai-plugin/issues",
+        "privacyPolicyURL": "https://syncschool.jp/privacy",
+        "termsOfServiceURL": "https://syncschool.jp/terms",
+        "defaultPrompt": [
+          "文化祭の企画の一覧を見せて",
+          "この企画の紹介文を見直して",
+          "雨天で屋外の企画が変わることを知らせるお知らせの下書きを作って"
+        ],
+        "brandColor": "#FF9500",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "publication": {
+        "countries": [
+          "JP"
+        ],
+        "release_notes": "最初の公開"
+      }
+    }
+  }
+}

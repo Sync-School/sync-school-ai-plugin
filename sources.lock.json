@@ -1,0 +1,139 @@
+{
+  "updatedAt": "2026-12-29",
+  "sources": [
+    {
+      "repository": "Sync-School/Sync-School-Server",
+      "ref": "main",
+      "path": "packages/shared/src/domain/value-objects/PermissionId.ts",
+      "commit": "c85009ffade4d13070513ba3a0b5a6db8101679e",
+      "sha256": "d678eb9b44767af9a307d5f0038a2c93b3ed116bf3cb7b76825a3cd32b913f3b",
+      "usedBy": [
+        "skills/role-design/references/permissions.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/Sync-School-Server",
+      "ref": "main",
+      "path": "packages/shared/src/domain/value-objects/FieldPolicyTargetFields.ts",
+      "commit": "c85009ffade4d13070513ba3a0b5a6db8101679e",
+      "sha256": "a130b8a70a875bdda005a64dba8a6326529b8de93e4ef3a2c488ede74f2aa962",
+      "usedBy": [
+        "skills/role-design/references/field-policies.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/Sync-School-Server",
+      "ref": "main",
+      "path": "apps/syncschool-api/src/domain/value-objects/EventStatusType.ts",
+      "commit": "c85009ffade4d13070513ba3a0b5a6db8101679e",
+      "sha256": "aacd640ba97339712b4b2fa1cc4c84a2ec58dd149b7ec3b51d86ccadf97573c5",
+      "usedBy": [
+        "skills/role-design/references/field-policies.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/Sync-School-Server",
+      "ref": "main",
+      "path": "packages/shared/src/presentation/Event/schemas/createEventSchema.ts",
+      "commit": "c85009ffade4d13070513ba3a0b5a6db8101679e",
+      "sha256": "e34ecf450d153c5dae263c666e2ad858ff8f4144491c5abf186c22553c12ebe1",
+      "usedBy": [
+        "skills/event-description/references/event-fields.md",
+        "skills/bulk-event-import/references/bulk-columns.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/Sync-School-Server",
+      "ref": "main",
+      "path": "apps/syncschool-api/src/presentation/notifications/schemas/notificationDraftSchema.ts",
+      "commit": "c85009ffade4d13070513ba3a0b5a6db8101679e",
+      "sha256": "13acfebcb22c77c8c7e7e51302355b71a12c6cb8e5753ae27b5f4665c7a38d6d",
+      "usedBy": [
+        "skills/notification-writing/references/notification-fields.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/sync-school-mcp",
+      "ref": "main",
+      "path": "src/usecases/tools/event-admin.ts",
+      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+      "sha256": "e16f7183fa5019d23398c691b11e5dd3c6b4f5a14a716b3b0713186b41c7d886",
+      "usedBy": [
+        "skills/event-description/references/event-fields.md",
+        "skills/bulk-event-import/references/bulk-columns.md",
+        "skills/sync-school/references/writes.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/sync-school-mcp",
+      "ref": "main",
+      "path": "src/usecases/tools/event-writes.ts",
+      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+      "sha256": "906f9c7f43be3a53762a8407a8cdfdc4fde09e6820d1575adb8baa29ff36ecbc",
+      "usedBy": [
+        "skills/event-description/references/event-fields.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/sync-school-mcp",
+      "ref": "main",
+      "path": "src/usecases/tools/notification-drafts.ts",
+      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+      "sha256": "989e06df5942d03190e6c2fa00a51d00236482c10eae1eb94b75d0184f014930",
+      "usedBy": [
+        "skills/notification-writing/references/notification-fields.md",
+        "skills/sync-school/references/notifications.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/sync-school-mcp",
+      "ref": "main",
+      "path": "src/usecases/tools/image-writes.ts",
+      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+      "sha256": "81095b5c71e1464f9fed9f4124f6d11cd5403596be65ede7148229f2588550a9",
+      "usedBy": [
+        "skills/sync-school/references/images.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/sync-school-mcp",
+      "ref": "main",
+      "path": "src/usecases/tools/image-uploads.ts",
+      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+      "sha256": "ab069a16780bc39472176e0ae847e52212800a8bdbe32dc3a81f8c536ddac4f5",
+      "usedBy": [
+        "skills/sync-school/references/images.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/sync-school-mcp",
+      "ref": "main",
+      "path": "src/usecases/tools/map-writes.ts",
+      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+      "sha256": "dbc51629670b1f4686a00feaf19f8df2b84a2d6b7856283e3fa3bd3ae2206081",
+      "usedBy": [
+        "skills/sync-school/references/maps.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/sync-school-mcp",
+      "ref": "main",
+      "path": "src/usecases/tools/role-writes.ts",
+      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+      "sha256": "c6641b2686e4b61afc7b6b60c85a1d7154a203fda6b18a422587001c11668724",
+      "usedBy": [
+        "skills/role-design/references/permissions.md"
+      ]
+    },
+    {
+      "repository": "Sync-School/sync-school-mcp",
+      "ref": "main",
+      "path": "src/domain/ports.ts",
+      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+      "sha256": "fea7a8e2cb018e4574e689e640c4a0b43c960f1636c1e80121b53a86ee967088",
+      "usedBy": [
+        "skills/sync-school/references/errors.md"
+      ]
+    }
+  ]
+}

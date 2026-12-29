@@ -1,0 +1,55 @@
+name: compare-sources
+
+# Server と MCP サーバの定義が、スキルの参考資料を作ったときから変わっていないかを週に1回確かめる
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Server と MCP の Contents の読み取りだけを持つ GitHub App のトークン。PR のワークフローでは使わない
+      - uses: actions/create-github-app-token@v2
+        id: app-token
+        with:
+          app-id: ${{ vars.SOURCES_READER_APP_ID }}
+          private-key: ${{ secrets.SOURCES_READER_PRIVATE_KEY }}
+          owner: Sync-School
+          repositories: Sync-School-Server,sync-school-mcp
+          permission-contents: read
+      - name: 元の定義と比べる
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: npm run -s compare-sources > differences.md
+      - name: 違いがあれば Issue を立てる
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s differences.md ]; then
+            echo "違いはない"
+            exit 0
+          fi
+          title="スキルの参考資料の元の定義が変わった"
+          open_issue=$(gh issue list --state open --search "in:title \"$title\"" --json number,body --jq '.[0]')
+          if [ -n "$open_issue" ] && [ "$(echo "$open_issue" | jq -r .body | sed -n '/^- /p')" = "$(cat differences.md)" ]; then
+            echo "同じ違いの Issue が開いている"
+            exit 0
+          fi
+          {
+            cat differences.md
+            echo
+            echo "参考資料とスキルを直し、\`sources.lock.json\` と \`references/mcp-tools.json\` を更新してから、バージョンを上げてください。"
+          } > body.md
+          gh issue create --title "$title" --body-file body.md

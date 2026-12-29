@@ -1,0 +1,25 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sync-school",
+  "displayName": "Sync School",
+  "version": "0.1.0",
+  "description": "学校祭の運営アプリ Sync School の企画、タイムテーブル、マップ、お知らせ、役職を、AI と一緒に作る",
+  "logo": "assets/icon.png",
+  "author": {
+    "name": "Sync School",
+    "url": "https://syncschool.jp"
+  },
+  "homepage": "https://syncschool.jp",
+  "repository": "https://github.com/Sync-School/sync-school-ai-plugin",
+  "license": "MIT",
+  "keywords": [
+    "school-festival",
+    "sync-school",
+    "mcp"
+  ],
+  "suggestedPrompts": [
+    "文化祭の企画の一覧を見せて",
+    "この企画の紹介文を見直して",
+    "お知らせの下書きを作って"
+  ]
+}
