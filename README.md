@@ -50,7 +50,7 @@ gemini extensions install https://github.com/Sync-School/sync-school-ai-plugin
 
 ### Gemini アプリと、スキルに対応していない AI
 
-Gemini アプリではWeb 版の設定からカスタムのコネクタとして `https://mcp.syncschool.jp/mcp` を足せる場合があります（2026年12月29日に確かめた時点）。
+Gemini アプリでは Web 版の設定からカスタムのコネクタとして `https://mcp.syncschool.jp/mcp` を足すと使えます（2026年12月29日に接続できることを確かめました）。
 
 スキルを入れられない AI では[`prompts/`](prompts/) にあるプロンプトを会話の最初に貼ると、データに触れない4つのスキルと同じ手順で使えます。
 
