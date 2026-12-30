@@ -180,8 +180,10 @@ async function main(): Promise<void> {
     ...(await compareSources(lock, createGitHubReader(token))),
     ...compareTools(snapshot.tools, extractTools(await listMcpToolSources(token, snapshot.mcpRepository))),
   ];
-  // 違いは標準出力に Markdown で出す。ワークフローが Issue の本文に使う
-  console.log(differences.map(describeDifference).join("\n"));
+  // 違いは標準出力に Markdown で出す。ワークフローが Issue の本文に使う。違いがなければ何も出さない（空行も出すと Issue が立つ）
+  if (differences.length > 0) {
+    console.log(differences.map(describeDifference).join("\n"));
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
