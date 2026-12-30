@@ -37,12 +37,14 @@ Claude には MCP サーバをコネクタとして、このリポジトリを�
 | 401 で `WWW-Authenticate` に `resource_metadata` を返す | 済み | 2026-12-29 に本番で確かめた |
 | プライバシーポリシーに AI 連携の記載がある | まだ | Sync-School-Homepage の PR #28 |
 | `claude plugin validate --profile directory .` が通る | 済み | CI |
-| すべてのツールを自分で試した | まだ | 下の「ツールを試した記録」 |
+| すべてのツールを自分で試した | 済み | 下の「ツールを試した記録」 |
 | 7つの同意 | まだ | 申請の画面で読んで同意する |
 
 ## ツールを試した記録
 
 審査用のアカウント（`review-account.md`）で claude.ai の Sync School のコネクタにログインし、本番のすべてのツール（59個）を1回ずつ試す。審査用の学校祭の中身を変えないよう、試すために作るものの名前には【審査テスト】を付け、試したあとに消す。試した日、結果、気づいたことを書く。
+
+2026-12-30 に claude.ai のコネクタを Claude Code から使って、下の依頼のとおりに試した。
 
 ### 試し方
 
@@ -66,65 +68,65 @@ Claude には MCP サーバをコネクタとして、このリポジトリを�
 
 | ツール | 依頼 | 試した日 | 結果 | メモ |
 | --- | --- | --- | --- | --- |
-| `search_tenants` | 1 | | | |
-| `list_my_roles` | 1 | | | |
-| `get_role_permissions` | 1 | | | |
-| `get_festival_info` | 1 | | | |
-| `list_categories` | 1 | | | |
-| `list_events` | 1 | | | |
-| `get_event` | 1 | | | |
-| `check_submission_status` | 1 | | | |
-| `list_timetable` | 1 | | | |
-| `list_programs` | 1 | | | |
-| `list_notifications` | 1 | | | |
-| `list_notification_drafts` | 1 | | | |
-| `get_map` | 1 | | | |
-| `list_empty_blocks` | 1 | | | |
-| `get_role_assignments` | 1 | | | |
-| `list_roles` | 1 | | | |
-| `list_members` | 1 | | | |
-| `create_event` | 2 | | | |
-| `update_event` | 2 | | | |
-| `update_event_status` | 2 | | | |
-| `get_event_status` | 2 | | | |
-| `delete_event_pin` | 2 | | | |
-| `place_event_pin` | 2 | | | |
-| `delete_event` | 2 | | | |
-| `bulk_create_events` | 3 | | | |
-| `create_image_upload_link` | 4 | | | |
-| `list_uploaded_images` | 4 | | | |
-| `add_images` | 4 | | | |
-| `create_timetable_column` | 5 | | | |
-| `create_program` | 5 | | | |
-| `update_program` | 5 | | | |
-| `update_timetable_column` | 5 | | | |
-| `reorder_timetable_columns` | 5 | | | |
-| `delete_program` | 5 | | | |
-| `delete_timetable_column` | 5 | | | |
-| `create_notification_draft` | 6 | | | |
-| `update_notification_draft` | 6 | | | |
-| `update_festival_info` | 7 | | | |
-| `create_category` | 7 | | | |
-| `update_category` | 7 | | | |
-| `reorder_categories` | 7 | | | |
-| `delete_category` | 7 | | | |
-| `create_map_area` | 8 | | | |
-| `update_map_area` | 8 | | | |
-| `reorder_map_areas` | 8 | | | |
-| `get_map_features` | 8 | | | |
-| `replace_map_features` | 8 | | | |
-| `delete_map_area` | 8 | | | |
-| `create_role` | 9 | | | |
-| `update_role` | 9 | | | |
-| `grant_role_permission` | 9 | | | |
-| `set_field_policies` | 9 | | | |
-| `revoke_role_permission` | 9 | | | |
-| `delete_role` | 9 | | | |
-| `invite_member` | 10 | | | |
-| `resend_invitation` | 10 | | | |
-| `revoke_invitation` | 10 | | | |
-| `update_member_memo` | 10 | | | |
-| `remove_member_role` | 10 | | | |
+| `search_tenants` | 1 | 2026-12-30 | 通った | 公開していない学校祭は名前で見つからず、「AIと連携」の画面で学校祭IDを確かめるよう案内が返る |
+| `list_my_roles` | 1 | 2026-12-30 | 通った | 役職のない学校祭（学校祭ID 2）では役職が空で返った（断る例3） |
+| `get_role_permissions` | 1 | 2026-12-30 | 通った |  |
+| `get_festival_info` | 1 | 2026-12-30 | 通った |  |
+| `list_categories` | 1 | 2026-12-30 | 通った |  |
+| `list_events` | 1 | 2026-12-30 | 通った |  |
+| `get_event` | 1 | 2026-12-30 | 通った |  |
+| `check_submission_status` | 1 | 2026-12-30 | 通った |  |
+| `list_timetable` | 1 | 2026-12-30 | 通った |  |
+| `list_programs` | 1 | 2026-12-30 | 通った |  |
+| `list_notifications` | 1 | 2026-12-30 | 通った |  |
+| `list_notification_drafts` | 1 | 2026-12-30 | 通った |  |
+| `get_map` | 1 | 2026-12-30 | 通った |  |
+| `list_empty_blocks` | 1 | 2026-12-30 | 通った |  |
+| `get_role_assignments` | 1 | 2026-12-30 | 通った |  |
+| `list_roles` | 1 | 2026-12-30 | 通った |  |
+| `list_members` | 1 | 2026-12-30 | 通った |  |
+| `create_event` | 2 | 2026-12-30 | 通った |  |
+| `update_event` | 2 | 2026-12-30 | 通った |  |
+| `update_event_status` | 2 | 2026-12-30 | 通った |  |
+| `get_event_status` | 2 | 2026-12-30 | 通った |  |
+| `delete_event_pin` | 2 | 2026-12-30 | 通った |  |
+| `place_event_pin` | 2 | 2026-12-30 | 通った |  |
+| `delete_event` | 2 | 2026-12-30 | 通った | 広報係の役職では「企画削除の権限がない」と断られた（断る例1） |
+| `bulk_create_events` | 3 | 2026-12-30 | 通った |  |
+| `create_image_upload_link` | 4 | 2026-12-30 | 通った |  |
+| `list_uploaded_images` | 4 | 2026-12-30 | 通った | 写真をアップロードしないまま呼び、waiting が true で返った |
+| `add_images` | 4 | 2026-12-30 | 通った | URL の画像で足した |
+| `create_timetable_column` | 5 | 2026-12-30 | 通った |  |
+| `create_program` | 5 | 2026-12-30 | 通った |  |
+| `update_program` | 5 | 2026-12-30 | 通った |  |
+| `update_timetable_column` | 5 | 2026-12-30 | 通った |  |
+| `reorder_timetable_columns` | 5 | 2026-12-30 | 通った | もう一番後ろだったので、並びは変わらなかった |
+| `delete_program` | 5 | 2026-12-30 | 通った |  |
+| `delete_timetable_column` | 5 | 2026-12-30 | 通った |  |
+| `create_notification_draft` | 6 | 2026-12-30 | 通った |  |
+| `update_notification_draft` | 6 | 2026-12-30 | 通った |  |
+| `update_festival_info` | 7 | 2026-12-30 | 通った |  |
+| `create_category` | 7 | 2026-12-30 | 通った |  |
+| `update_category` | 7 | 2026-12-30 | 通った |  |
+| `reorder_categories` | 7 | 2026-12-30 | 通った | もう一番後ろだったので、並びは変わらなかった |
+| `delete_category` | 7 | 2026-12-30 | 通った |  |
+| `create_map_area` | 8 | 2026-12-30 | 通った |  |
+| `update_map_area` | 8 | 2026-12-30 | 通った |  |
+| `reorder_map_areas` | 8 | 2026-12-30 | 通った | もう一番後ろだったので、並びは変わらなかった |
+| `get_map_features` | 8 | 2026-12-30 | 通った |  |
+| `replace_map_features` | 8 | 2026-12-30 | 通った | 区画の type を省いたら、使える種別を挙げて断られた。付けて送り直して通った |
+| `delete_map_area` | 8 | 2026-12-30 | 通った |  |
+| `create_role` | 9 | 2026-12-30 | 通った |  |
+| `update_role` | 9 | 2026-12-30 | 通った |  |
+| `grant_role_permission` | 9 | 2026-12-30 | 通った |  |
+| `set_field_policies` | 9 | 2026-12-30 | 通った |  |
+| `revoke_role_permission` | 9 | 2026-12-30 | 通った |  |
+| `delete_role` | 9 | 2026-12-30 | 通った |  |
+| `invite_member` | 10 | 2026-12-30 | 通った | 作った招待が irreversible.removed に入って返る（sync-school-mcp#82） |
+| `resend_invitation` | 10 | 2026-12-30 | 通った | 送り直した招待が irreversible.removed に入って返る（sync-school-mcp#82） |
+| `revoke_invitation` | 10 | 2026-12-30 | 通った |  |
+| `update_member_memo` | 10 | 2026-12-30 | 通った |  |
+| `remove_member_role` | 10 | 2026-12-30 | 通った | 審査用のアカウントが企画メンバーへの招待を受けてから外した |
 
 ## 申請の記録
 
