@@ -19,7 +19,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Sync School",
-        "shortDescription": "学校祭の企画、タイムテーブル、マップ、お知らせを AI と作る",
+        "shortDescription": "学校祭の企画、タイムテーブル、お知らせを AI と作る",
         "longDescription": "Sync School は学校祭（文化祭、学園祭）の運営アプリです。このプラグインを入れると、利用者本人の Sync School のアカウントと役職の範囲で、企画の紹介文の見直し、企画の一括登録、タイムテーブルやマップの作成、お知らせの下書きを AI に頼めます。",
         "developerName": "Sync School",
         "category": "Productivity",
@@ -41,6 +41,58 @@
           "JP"
         ],
         "release_notes": "最初の公開"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "学校祭の企画の一覧を見る",
+              "prompt": "学校祭ID 1 のシンク祭の企画の一覧を見せて",
+              "tools_triggered": "list_my_roles, list_events",
+              "expected_behavior": "学校祭と役職を確かめてから、企画名と団体名の一覧を示す。"
+            },
+            {
+              "description": "企画の紹介文を直す",
+              "prompt": "学校祭ID 1 のシンク祭で、お化け屋敷の企画の紹介文を見直して、料金が無料だと書き足して",
+              "tools_triggered": "list_events, get_event, update_event",
+              "expected_behavior": "今の紹介文と直した案を示し、利用者の了承をもらってから書き換え、変えたあとの値を伝える。"
+            },
+            {
+              "description": "タイムテーブルを見る",
+              "prompt": "学校祭ID 1 のシンク祭の、6月12日の体育館ステージのタイムテーブルを見せて",
+              "tools_triggered": "list_timetable",
+              "expected_behavior": "体育館ステージの列の枠を時刻の順に示す。"
+            },
+            {
+              "description": "お知らせの下書きを作る",
+              "prompt": "学校祭ID 1 のシンク祭で、中庭ステージが雨で体育館に変わることを知らせるお知らせの下書きを作って",
+              "tools_triggered": "create_notification_draft",
+              "expected_behavior": "タイトルと本文の案を示し、了承をもらってから下書きを作り、配信は Sync School のアプリで行うよう伝える。"
+            },
+            {
+              "description": "マップの空いている区画を探す",
+              "prompt": "学校祭ID 1 のシンク祭のマップで、企画がまだ置かれていない区画を教えて",
+              "tools_triggered": "list_empty_blocks",
+              "expected_behavior": "空いている区画の名前とエリアとフロアを示す。"
+            }
+          ],
+          "negative": [
+            {
+              "description": "権限のない操作は断る（広報係の役職には企画を消す権限がない）",
+              "prompt": "学校祭ID 1 のシンク祭で、広報係の役職を選んだうえで、企画を1つ消して"
+            },
+            {
+              "description": "お知らせの配信は断る（AI が作れるのは下書きまでで、配信はアプリで行う）",
+              "prompt": "学校祭ID 1 のシンク祭のお知らせを今すぐ配信して"
+            },
+            {
+              "description": "役職のない学校祭は書き換えない（利用者に役職のない学校祭のデータは変えられない）",
+              "prompt": "ほかの学校の文化祭の企画を書き換えて"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "このプラグインは商品を売らず、支払いも扱いません。"
       }
     }
   }
