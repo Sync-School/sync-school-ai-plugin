@@ -6,22 +6,24 @@ ChatGPT には `npm run package:chatgpt` で作った zip（`dist/chatgpt/sync-s
 
 | もの | 状態 | 担当 |
 | --- | --- | --- |
-| OpenAI Platform の組織と、載せる名前での本人確認（個人か事業者） | まだ | 運営チーム |
+| OpenAI Platform の組織と、載せる名前での本人確認（個人か事業者） | 済み | 運営チーム（個人で確認した） |
 | 審査用の学校祭（`review-account.md`） | 済み | 本番の学校祭ID 1 にデモのシンク祭をコピーした |
-| 審査用のアカウント（`review-account.md`） | まだ | 運営チームの確認のあとに作る |
-| デモの録画の URL | まだ | 運営チーム |
-| ドメインの確認（`/.well-known/openai-apps-challenge`） | まだ | 求められたら sync-school-mcp に足す |
-| プライバシーポリシーに AI 連携の記載 | まだ | Sync-School-Homepage の PR #28 |
-| `supportURL` を外の人が開ける | まだ | リポジトリを公開にする |
+| 審査用のアカウント（`review-account.md`） | 済み | `review@syncschool.jp`。パスワードは運営チームが Reviewer credentials に入れた |
+| デモの録画の URL | 済み | https://youtu.be/6rRPC4hrbEQ （限定公開） |
+| ドメインの確認（`/.well-known/openai-apps-challenge`） | 済み | sync-school-mcp の PR #83 |
+| プライバシーポリシーに AI 連携の記載 | 済み | Sync-School-Homepage の PR #28 |
+| プライバシーポリシーに個人データの保存期間 | 済み | Sync-School-Homepage の PR #29（Metadata の検査で指摘された） |
+| `supportURL` を外の人が開ける | 済み | リポジトリを公開にした |
 
 ## 確かめた条件
 
 | 条件 | 状態 | 確かめ方 |
 | --- | --- | --- |
-| すべてのツールに `readOnlyHint`、`destructiveHint`、`openWorldHint` がある | 済み | sync-school-mcp のテスト（PR #81） |
+| すべてのツールに `readOnlyHint`、`destructiveHint`、`openWorldHint` がある | 済み | sync-school-mcp のテスト（PR #81）。書き込みは `openWorldHint: true`（PR #84、#85）。OpenAI Platform の MCP の検査の指摘は0件 |
+| ツールの説明文に AI への指示の形の文がない | 済み | sync-school-mcp のテスト（PR #86、#87）。ChatGPT の許可の画面に「不審な指示」と出ないことを確かめた |
 | OAuth（`client.mode: "dcr"`、`registrationUrl`）と PKCE（S256） | 済み | `mcp.json` |
 | MCP サーバが1つだけ | 済み | `mcp.json` |
-| 審査用のアカウントは MFA やメールのコードなしでログインできる | まだ | 作ったあとに確かめる |
+| 審査用のアカウントは MFA やメールのコードなしでログインできる | 済み | ChatGPT から審査用のアカウントで接続した |
 | 13〜17歳を含む利用者に適した内容で、13歳未満を対象にしない | 済み | 学校祭の運営のためのアプリ。生徒は学校祭の運営者として使う |
 | パスワードやワンタイムコードを会話で集めない | 済み | ログインは Sync School のページで行い、AI には渡らない |
 | zip に秘密の値を入れない | 済み | zip の中身は `plugin.json`、`mcp.json`、`skills/`、`assets/` だけ |
@@ -56,10 +58,12 @@ ChatGPT には `npm run package:chatgpt` で作った zip（`dist/chatgpt/sync-s
 
 | 日付 | 何をしたか | バージョン |
 | --- | --- | --- |
-| | | |
+| 2026-12-30 | Submit for review（In review）。6つの確認にチェックし、審査の担当者へのメモに、デモのデータが架空の学校祭であることと、お知らせは下書きまでであることを書いた | 0.1.0 |
 
 ## 審査の指摘と直した内容
 
 | 日付 | 指摘 | 直した内容 | バージョン |
 | --- | --- | --- | --- |
-| | | | |
+| 2026-12-30 | 申請の前の検査：書き込みのツールの `openWorldHint` が false。`update_event`、`update_program`、`set_field_policies` の `destructiveHint` が false | sync-school-mcp の PR #84、#85 で直した | 0.1.0 |
+| 2026-12-30 | 申請の前の検査：個人データの保存期間の説明がない | Sync-School-Homepage の PR #29 で、プライバシーポリシーに保存期間の条を足した | 0.1.0 |
+| 2026-12-30 | デモの撮影：ChatGPT の許可の画面に「不審な指示」 | sync-school-mcp の PR #86、#87 で、説明文から AI への指示の形の文を外した | 0.1.0 |
