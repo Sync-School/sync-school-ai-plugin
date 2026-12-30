@@ -20,6 +20,25 @@ describe("build", () => {
     assert.doesNotMatch(prompt, /description: event-description のスキル/);
   });
 
+  it("claude/ に manifest、MCP の接続先、ライセンス、すべてのスキルを写す", () => {
+    const files = validRepository();
+    const outputs = buildOutputs(files);
+    const manifest = JSON.parse(outputs.get("claude/.claude-plugin/plugin.json") ?? "{}");
+    assert.equal(manifest.version, "1.2.3");
+    assert.equal(manifest.icon, "./.claude-plugin/icon.png");
+    assert.equal(outputs.get("claude/.mcp.json"), files.get(".mcp.json"));
+    assert.equal(outputs.get("claude/LICENSE"), files.get("LICENSE"));
+    for (const path of [...files.keys()].filter((path) => path.startsWith("skills/"))) {
+      assert.equal(outputs.get(`claude/${path}`), files.get(path), path);
+    }
+  });
+
+  it("claude/ には package.json やスクリプトを写さない", () => {
+    const outputs = buildOutputs(validRepository());
+    const claudePaths = [...outputs.keys()].filter((path) => path.startsWith("claude/"));
+    assert.ok(claudePaths.every((path) => path.endsWith(".md") || path.endsWith(".json") || path.endsWith("/LICENSE")), claudePaths.join(", "));
+  });
+
   it("MCP を使うスキルのプロンプトは作らない", () => {
     assert.equal(buildOutputs(validRepository()).has("prompts/sync-school.md"), false);
   });

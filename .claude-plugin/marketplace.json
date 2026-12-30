@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "sync-school",
-      "source": "./",
+      "source": "./claude",
       "description": "学校祭の運営アプリ Sync School の企画、タイムテーブル、マップ、お知らせ、役職を、AI と一緒に作る"
     }
   ]
