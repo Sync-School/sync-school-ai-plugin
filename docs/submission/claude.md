@@ -35,10 +35,10 @@ Claude には MCP サーバをコネクタとして、このリポジトリを�
 | OAuth は DCR か CIMD に対応する | 済み | `/oauth/register` と CIMD |
 | PKCE（S256） | 済み | `@cloudflare/workers-oauth-provider` |
 | 401 で `WWW-Authenticate` に `resource_metadata` を返す | 済み | 2026-12-29 に本番で確かめた |
-| プライバシーポリシーに AI 連携の記載がある | まだ | Sync-School-Homepage の PR #28 |
+| プライバシーポリシーに AI 連携の記載がある | 済み | Sync-School-Homepage の PR #28（本番に出ている） |
 | `claude plugin validate --profile directory .` が通る | 済み | CI |
 | すべてのツールを自分で試した | 済み | 下の「ツールを試した記録」 |
-| 7つの同意 | まだ | 申請の画面で読んで同意する |
+| 7つの同意 | 済み | 2026-12-30 にコネクタを申請したときに同意した |
 
 ## ツールを試した記録
 
