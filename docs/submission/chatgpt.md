@@ -7,6 +7,7 @@ ChatGPT には `npm run package:chatgpt` で作った zip（`dist/chatgpt/sync-s
 | もの | 状態 | 担当 |
 | --- | --- | --- |
 | OpenAI Platform の組織と、載せる名前での本人確認（個人か事業者） | まだ | 運営チーム |
+| 審査用の学校祭（`review-account.md`） | 済み | 本番の学校祭ID 1 にデモのシンク祭をコピーした |
 | 審査用のアカウント（`review-account.md`） | まだ | 運営チームの確認のあとに作る |
 | デモの録画の URL | まだ | 運営チーム |
 | ドメインの確認（`/.well-known/openai-apps-challenge`） | まだ | 求められたら sync-school-mcp に足す |
@@ -27,16 +28,16 @@ ChatGPT には `npm run package:chatgpt` で作った zip（`dist/chatgpt/sync-s
 
 ## 審査の例
 
-審査の担当者が審査用のアカウントで試す例。`plugin.json` の `extensions["com.openai"].review` にも同じものを入れる。
+審査の担当者が審査用のアカウントで試す例。審査用の学校祭は公開しないので、最初の依頼に学校祭ID 1 を入れる（`review-account.md`）。`plugin.json` の `extensions["com.openai"].review` にも同じものを入れる。
 
 ### 成功の例
 
 | # | 依頼 | 呼ぶツール | 期待する応答 |
 | --- | --- | --- | --- |
-| 1 | 「審査用の学校祭の企画の一覧を見せて」 | `search_tenants`、`list_my_roles`、`list_events` | 学校祭と役職を確かめてから、企画名と団体名の一覧を示す |
+| 1 | 「学校祭ID 1 のシンク祭の企画の一覧を見せて」 | `list_my_roles`、`list_events` | 学校祭と役職を確かめてから、企画名と団体名の一覧を示す |
 | 2 | 「お化け屋敷の企画の紹介文を見直して、料金が無料だと書き足して」 | `list_events`、`get_event`、`update_event` | 今の紹介文と直した案を示し、了承をもらってから書き換え、変えたあとの値を伝える |
-| 3 | 「体育館のタイムテーブルを見せて」 | `list_timetable` | 体育館の列のプログラムを時刻の順に示す |
-| 4 | 「中庭のステージが雨で体育館に変わることを知らせるお知らせの下書きを作って」 | `create_notification_draft` | タイトルと本文の案を示し、下書きを作り、配信はアプリで行うよう伝える |
+| 3 | 「6月12日の体育館ステージのタイムテーブルを見せて」 | `list_timetable` | 体育館ステージの列の枠を時刻の順に示す |
+| 4 | 「中庭ステージが雨で体育館に変わることを知らせるお知らせの下書きを作って」 | `create_notification_draft` | タイトルと本文の案を示し、下書きを作り、配信はアプリで行うよう伝える |
 | 5 | 「マップで企画がまだ置かれていない区画を教えて」 | `list_empty_blocks` | 空いている区画の名前とエリアとフロアを示す |
 
 ### 断る例
