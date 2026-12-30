@@ -46,7 +46,7 @@ gemini extensions install https://github.com/Sync-School/sync-school-ai-plugin
 
 ### Gemini Enterprise
 
-管理者が管理画面のコネクタに、カスタムの MCP サーバとして `https://mcp.syncschool.jp/mcp` を足します。スキルは [Releases](https://github.com/Sync-School/sync-school-ai-plugin/releases) にあるスキルごとの zip を付けます。
+管理者が管理画面のコネクタに、カスタムの MCP サーバとして `https://mcp.syncschool.jp/mcp` を足します。スキルは [Releases](https://github.com/Sync-School/sync-school-ai-plugin/releases) にあるスキルごとの zip を付けます。Gemini Enterprise では、まだ試していません。
 
 ### Gemini アプリと、スキルに対応していない AI
 
