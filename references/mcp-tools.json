@@ -1,6 +1,6 @@
 {
   "mcpRepository": "Sync-School/sync-school-mcp",
-  "mcpCommit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+  "mcpCommit": "4222d5e91446c5753800e6dc1dd52b1d89d72981",
   "tools": [
     {
       "name": "search_tenants",
@@ -102,7 +102,7 @@
       "name": "update_event",
       "title": "企画の情報を書き換える",
       "readOnlyHint": false,
-      "destructiveHint": false
+      "destructiveHint": true
     },
     {
       "name": "add_images",
@@ -150,7 +150,7 @@
       "name": "update_program",
       "title": "タイムテーブルのプログラムを書き換える",
       "readOnlyHint": false,
-      "destructiveHint": false
+      "destructiveHint": true
     },
     {
       "name": "create_notification_draft",
@@ -318,7 +318,7 @@
       "name": "set_field_policies",
       "title": "役職の編集できる項目を設定する",
       "readOnlyHint": false,
-      "destructiveHint": false
+      "destructiveHint": true
     },
     {
       "name": "list_members",
