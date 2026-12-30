@@ -20,9 +20,11 @@ Claude には MCP サーバをコネクタとして、このリポジトリを�
 
 | 項目 | 内容 |
 | --- | --- |
-| リポジトリ | https://github.com/Sync-School/sync-school-ai-plugin （申請の前に公開にする） |
-| プラグインのフォルダー | リポジトリのルート |
-| 説明 | `.claude-plugin/plugin.json` の `description` |
+| リポジトリ | https://github.com/Sync-School/sync-school-ai-plugin |
+| プラグインのフォルダー | `claude`（`npm run build` でルートのスキルと manifest から生成する） |
+| 説明 | `claude/README.md` |
+
+ルートのままでは申請できない。ディレクトリの検証は Verified でない組織からは `package.json`、lockfile、`.nvmrc`、スクリプトなどを受け付けない（2026-12-30 に申請の画面で確かめた）。そのため、ディレクトリが受け付けるファイル（Markdown、JSON、画像）だけを `claude/` に置き、そのフォルダーを申請する。
 
 ## 申請の前に確かめた条件
 
@@ -36,7 +38,7 @@ Claude には MCP サーバをコネクタとして、このリポジトリを�
 | PKCE（S256） | 済み | `@cloudflare/workers-oauth-provider` |
 | 401 で `WWW-Authenticate` に `resource_metadata` を返す | 済み | 2026-12-29 に本番で確かめた |
 | プライバシーポリシーに AI 連携の記載がある | 済み | Sync-School-Homepage の PR #28（本番に出ている） |
-| `claude plugin validate --profile directory .` が通る | 済み | CI |
+| `claude plugin validate --profile directory claude` が通る | 済み | CI |
 | すべてのツールを自分で試した | 済み | 下の「ツールを試した記録」 |
 | 7つの同意 | 済み | 2026-12-30 にコネクタを申請したときに同意した |
 
