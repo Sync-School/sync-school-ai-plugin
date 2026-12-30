@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "sources": [
     {
       "repository": "Sync-School/Sync-School-Server",
@@ -56,8 +56,8 @@
       "repository": "Sync-School/sync-school-mcp",
       "ref": "main",
       "path": "src/usecases/tools/event-admin.ts",
-      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
-      "sha256": "e16f7183fa5019d23398c691b11e5dd3c6b4f5a14a716b3b0713186b41c7d886",
+      "commit": "4222d5e91446c5753800e6dc1dd52b1d89d72981",
+      "sha256": "e474bfd58c2e476878640966bcaafd437d687ba280be5ef440a2bda6da121e0f",
       "usedBy": [
         "skills/event-description/references/event-fields.md",
         "skills/bulk-event-import/references/bulk-columns.md",
@@ -68,8 +68,8 @@
       "repository": "Sync-School/sync-school-mcp",
       "ref": "main",
       "path": "src/usecases/tools/event-writes.ts",
-      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
-      "sha256": "906f9c7f43be3a53762a8407a8cdfdc4fde09e6820d1575adb8baa29ff36ecbc",
+      "commit": "4222d5e91446c5753800e6dc1dd52b1d89d72981",
+      "sha256": "87f7c722dc9f1a4eb52bf01203a7b271c54ac4ba3234b84fc194ed33ff8194d7",
       "usedBy": [
         "skills/event-description/references/event-fields.md"
       ]
@@ -78,8 +78,8 @@
       "repository": "Sync-School/sync-school-mcp",
       "ref": "main",
       "path": "src/usecases/tools/notification-drafts.ts",
-      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
-      "sha256": "989e06df5942d03190e6c2fa00a51d00236482c10eae1eb94b75d0184f014930",
+      "commit": "4222d5e91446c5753800e6dc1dd52b1d89d72981",
+      "sha256": "49ab6f24d0c69db734f5cfc7a871067a6bb38b908f8b8a477365a2d014c703f2",
       "usedBy": [
         "skills/notification-writing/references/notification-fields.md",
         "skills/sync-school/references/notifications.md"
@@ -89,7 +89,7 @@
       "repository": "Sync-School/sync-school-mcp",
       "ref": "main",
       "path": "src/usecases/tools/image-writes.ts",
-      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+      "commit": "4222d5e91446c5753800e6dc1dd52b1d89d72981",
       "sha256": "81095b5c71e1464f9fed9f4124f6d11cd5403596be65ede7148229f2588550a9",
       "usedBy": [
         "skills/sync-school/references/images.md"
@@ -99,7 +99,7 @@
       "repository": "Sync-School/sync-school-mcp",
       "ref": "main",
       "path": "src/usecases/tools/image-uploads.ts",
-      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+      "commit": "4222d5e91446c5753800e6dc1dd52b1d89d72981",
       "sha256": "ab069a16780bc39472176e0ae847e52212800a8bdbe32dc3a81f8c536ddac4f5",
       "usedBy": [
         "skills/sync-school/references/images.md"
@@ -109,8 +109,8 @@
       "repository": "Sync-School/sync-school-mcp",
       "ref": "main",
       "path": "src/usecases/tools/map-writes.ts",
-      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
-      "sha256": "dbc51629670b1f4686a00feaf19f8df2b84a2d6b7856283e3fa3bd3ae2206081",
+      "commit": "4222d5e91446c5753800e6dc1dd52b1d89d72981",
+      "sha256": "5749af3c4015e7b1ce734472f8aade29b1dda0aa0c6d76bd9495d580a5e74d87",
       "usedBy": [
         "skills/sync-school/references/maps.md"
       ]
@@ -119,8 +119,8 @@
       "repository": "Sync-School/sync-school-mcp",
       "ref": "main",
       "path": "src/usecases/tools/role-writes.ts",
-      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
-      "sha256": "c6641b2686e4b61afc7b6b60c85a1d7154a203fda6b18a422587001c11668724",
+      "commit": "4222d5e91446c5753800e6dc1dd52b1d89d72981",
+      "sha256": "0f1f176f4d6161e8fd27042c51288fcec6052cf2575afc065bce7265f18319f9",
       "usedBy": [
         "skills/role-design/references/permissions.md"
       ]
@@ -129,7 +129,7 @@
       "repository": "Sync-School/sync-school-mcp",
       "ref": "main",
       "path": "src/domain/ports.ts",
-      "commit": "3a600df4117a3229eb5a749e0bae7e542ca7f265",
+      "commit": "4222d5e91446c5753800e6dc1dd52b1d89d72981",
       "sha256": "fea7a8e2cb018e4574e689e640c4a0b43c960f1636c1e80121b53a86ee967088",
       "usedBy": [
         "skills/sync-school/references/errors.md"
