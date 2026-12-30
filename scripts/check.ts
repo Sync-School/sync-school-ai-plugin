@@ -1,16 +1,22 @@
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildOutputs, readPackageVersion, VERSIONED_MANIFESTS } from "./build.ts";
+import { buildOutputs, CLAUDE_BINARY_COPIES, CLAUDE_PLUGIN_DIRECTORY, readPackageVersion, VERSIONED_MANIFESTS } from "./build.ts";
 import { readRepository, requireFile, type RepositoryFiles } from "./repository.ts";
 import { ALLOWED_FRONTMATTER_KEYS, listSkillNames, readSkill } from "./skills.ts";
 
 export type CheckFailure =
   | { kind: "generated_out_of_date"; file: string }
+  | { kind: "generated_leftover"; file: string }
+  | { kind: "binary_out_of_date"; file: string }
   | { kind: "version_mismatch"; file: string; version: string; expected: string }
   | { kind: "frontmatter_key"; skill: string; key: string }
   | { kind: "skill_name_mismatch"; skill: string; name: string }
   | { kind: "unknown_tool"; file: string; name: string }
   | { kind: "non_production_endpoint"; file: string; match: string };
+
+/** claude/ の中で、生成せずに手で書くファイル */
+const CLAUDE_HANDWRITTEN_FILES = new Set([`${CLAUDE_PLUGIN_DIRECTORY}/README.md`]);
 
 /** スキルの中で `snake_case` の形でも、ツールの名前ではない語（項目の値など） */
 export const NON_TOOL_WORDS = new Set(["campus_boundary", "festival_role", "shared_event_role", "event_only_role", "event_pins"]);
@@ -30,9 +36,28 @@ function readToolNames(files: RepositoryFiles): Set<string> {
 
 function checkGenerated(files: RepositoryFiles): CheckFailure[] {
   const failures: CheckFailure[] = [];
-  for (const [path, content] of buildOutputs(files)) {
+  const outputs = buildOutputs(files);
+  for (const [path, content] of outputs) {
     if (files.get(path) !== content) {
       failures.push({ kind: "generated_out_of_date", file: path });
+    }
+  }
+  // 元のスキルを消したのに claude/ に残ったファイル
+  for (const path of files.keys()) {
+    if (path.startsWith(`${CLAUDE_PLUGIN_DIRECTORY}/`) && !outputs.has(path) && !CLAUDE_HANDWRITTEN_FILES.has(path)) {
+      failures.push({ kind: "generated_leftover", file: path });
+    }
+  }
+  return failures;
+}
+
+/** claude/ に写した画像が元と同じか */
+export function checkBinaryCopies(rootDirectory: string): CheckFailure[] {
+  const failures: CheckFailure[] = [];
+  for (const copy of CLAUDE_BINARY_COPIES) {
+    const destination = join(rootDirectory, copy.destination);
+    if (!existsSync(destination) || !readFileSync(destination).equals(readFileSync(join(rootDirectory, copy.source)))) {
+      failures.push({ kind: "binary_out_of_date", file: copy.destination });
     }
   }
   return failures;
@@ -108,6 +133,10 @@ export function describeFailure(failure: CheckFailure): string {
   switch (failure.kind) {
     case "generated_out_of_date":
       return `${failure.file}: 生成し直すと変わる。npm run build を実行してコミットする`;
+    case "generated_leftover":
+      return `${failure.file}: 生成されないファイルが残っている。消してコミットする`;
+    case "binary_out_of_date":
+      return `${failure.file}: 元の画像と違う。npm run build を実行してコミットする`;
     case "version_mismatch":
       return `${failure.file}: バージョンが ${failure.version} で、package.json の ${failure.expected} と違う`;
     case "frontmatter_key":
@@ -123,7 +152,7 @@ export function describeFailure(failure: CheckFailure): string {
 
 function main(): void {
   const rootDirectory = join(dirname(fileURLToPath(import.meta.url)), "..");
-  const failures = checkRepository(readRepository(rootDirectory));
+  const failures = [...checkRepository(readRepository(rootDirectory)), ...checkBinaryCopies(rootDirectory)];
   for (const failure of failures) {
     console.error(describeFailure(failure));
   }

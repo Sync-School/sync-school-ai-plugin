@@ -1,0 +1,22 @@
+{
+  "name": "sync-school",
+  "version": "0.1.0",
+  "description": "学校祭の運営アプリ Sync School の企画、タイムテーブル、マップ、お知らせ、役職を、AI と一緒に作る",
+  "author": {
+    "name": "Sync School",
+    "url": "https://syncschool.jp"
+  },
+  "homepage": "https://syncschool.jp",
+  "repository": "https://github.com/Sync-School/sync-school-ai-plugin",
+  "license": "MIT",
+  "keywords": [
+    "school-festival",
+    "sync-school",
+    "mcp"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/Sync-School/sync-school-ai-plugin#readme",
+  "supportUrl": "https://github.com/Sync-School/sync-school-ai-plugin/issues",
+  "privacyPolicyUrl": "https://syncschool.jp/privacy",
+  "termsOfServiceUrl": "https://syncschool.jp/terms"
+}

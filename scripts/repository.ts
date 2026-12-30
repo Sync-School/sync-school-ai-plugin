@@ -1,14 +1,15 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { basename, join, relative, sep } from "node:path";
 
 /** リポジトリのファイルを、ルートからの相対パス（区切りは /）と中身の対応で持つ */
 export type RepositoryFiles = Map<string, string>;
 
 const SKIPPED_DIRECTORIES = new Set([".git", "node_modules", "dist"]);
 const TEXT_EXTENSIONS = [".md", ".json", ".ts", ".yml", ".yaml", ".txt"];
+const TEXT_FILE_NAMES = new Set(["LICENSE", ".gitignore", ".nvmrc"]);
 
 function isTextFile(path: string): boolean {
-  return TEXT_EXTENSIONS.some((extension) => path.endsWith(extension)) || path === "LICENSE" || path === ".gitignore" || path === ".nvmrc";
+  return TEXT_EXTENSIONS.some((extension) => path.endsWith(extension)) || TEXT_FILE_NAMES.has(basename(path));
 }
 
 /** ルートの下のテキストのファイルをすべて読む */

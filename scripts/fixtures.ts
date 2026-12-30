@@ -17,6 +17,8 @@ export function validRepository(): RepositoryFiles {
     ["gemini-extension.json", manifest()],
     ["references/mcp-tools.json", JSON.stringify({ mcpRepository: "Sync-School/sync-school-mcp", mcpCommit: "0", tools: [{ name: "search_tenants" }, { name: "update_event" }] })],
     ["skills/sync-school/SKILL.md", skillMarkdown("sync-school", "最初に `search_tenants` を呼ぶ。外形は `campus_boundary` で置く。")],
+    [".mcp.json", JSON.stringify({ mcpServers: { "sync-school": { type: "http", url: "https://mcp.syncschool.jp/mcp" } } })],
+    ["LICENSE", "MIT License\n"],
     ["mcp.json", JSON.stringify({ mcpServers: { "sync-school": { type: "streamable-http", url: "https://mcp.syncschool.jp/mcp" } } })],
   ]);
   for (const name of DATA_FREE_SKILLS) {

@@ -24,8 +24,11 @@ jobs:
       - run: npm test
       # 生成物、バージョン、スキルの frontmatter、ツールの名前、本番以外の接続先
       - run: npm run check
-      - name: Claude のプラグインの検証
+      - name: Claude のマーケットプレイスの検証
         run: npx --yes @anthropic-ai/claude-code plugin validate --profile directory .
+      # ディレクトリに出すのは claude/ のフォルダー
+      - name: Claude のプラグインの検証
+        run: npx --yes @anthropic-ai/claude-code plugin validate --profile directory claude
       - name: Gemini Enterprise の zip の大きさと数
         run: npm run package:gemini-enterprise
 
