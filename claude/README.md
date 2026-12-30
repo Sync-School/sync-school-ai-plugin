@@ -7,6 +7,8 @@
 - タイムテーブル、マップ、カテゴリ、役職を作る、直す
 - お知らせの下書きを作る（配信はアプリで行います）
 
+このプラグインは、Claude の利用条件（18歳以上）を満たす、学校祭の先生や運営者に向けたものです。
+
 このフォルダーは [sync-school-ai-plugin](https://github.com/Sync-School/sync-school-ai-plugin) のリポジトリから生成した、Claude 向けのプラグインです。Sync School の MCP サーバ（`https://mcp.syncschool.jp/mcp`）への接続と、次の5つのスキルが入っています。
 
 | スキル | 内容 | 接続が要るか |
